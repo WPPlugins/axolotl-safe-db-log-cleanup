@@ -1,0 +1,175 @@
+/* Axolotl Design Suite – Backend UI (Safe DB Log Cleanup)
+ * Suite-weites Prefix: .axolotl-  ·  konsistent hell, Airport-Blau.
+ * Wiederverwendbar für weitere Suite-Plugins. */
+
+.axolotl-wrap {
+	--axolotl-accent: #2563eb;
+	--axolotl-accent-2: #0ea5e9;
+	--axolotl-ink: #1e2433;
+	--axolotl-muted: #6b7280;
+	--axolotl-border: #e5e7eb;
+	--axolotl-card: #ffffff;
+	--axolotl-tint: #eff6ff;
+	--axolotl-tint-2: #dbeafe;
+	max-width: 1180px;
+}
+
+/* Kopfbereich */
+.axolotl-header {
+	margin: 16px 0 18px;
+	padding: 22px 26px;
+	border-radius: 14px;
+	background: linear-gradient(120deg, var(--axolotl-accent) 0%, var(--axolotl-accent-2) 100%);
+	color: #fff;
+	box-shadow: 0 10px 24px -12px rgba(37, 99, 235, 0.6);
+}
+.axolotl-brand { display: flex; align-items: center; gap: 16px; }
+.axolotl-logo {
+	display: flex; align-items: center; justify-content: center;
+	width: 46px; height: 46px; border-radius: 12px;
+	background: rgba(255, 255, 255, 0.18);
+	backdrop-filter: blur(2px);
+}
+.axolotl-logo .dashicons { font-size: 24px; width: 24px; height: 24px; line-height: 1; color: #fff; }
+.axolotl-brand-text h1 { margin: 0; padding: 0; color: #fff; font-size: 22px; line-height: 1.2; font-weight: 700; }
+.axolotl-brand-text p { margin: 2px 0 0; color: rgba(255, 255, 255, 0.85); font-size: 13px; }
+.axolotl-brand-badges { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.axolotl-brand-suite {
+	align-self: flex-start;
+	padding: 4px 12px; border-radius: 999px;
+	background: rgba(255, 255, 255, 0.16); color: #fff;
+	font-size: 11px; font-weight: 700; letter-spacing: 0.6px; white-space: nowrap;
+}
+/* PRO-Badge (vom Premium-Add-on eingehängt) */
+.axolotl-brand-pro {
+	align-self: flex-start;
+	padding: 4px 12px; border-radius: 999px;
+	background: #fff; color: var(--axolotl-accent);
+	font-size: 11px; font-weight: 800; letter-spacing: 0.6px; white-space: nowrap;
+	box-shadow: 0 2px 6px -2px rgba(0, 0, 0, 0.25);
+}
+
+/* Tab-Leiste */
+.axolotl-tabs {
+	display: flex; flex-wrap: wrap; gap: 4px;
+	margin: 0 0 18px; border-bottom: 1px solid var(--axolotl-border);
+}
+.axolotl-tab {
+	appearance: none; background: transparent; border: 0;
+	border-bottom: 2.5px solid transparent; margin-bottom: -1px;
+	padding: 11px 18px; font-size: 14px; font-weight: 600;
+	color: var(--axolotl-muted); cursor: pointer;
+	display: inline-flex; align-items: center; gap: 7px;
+}
+.axolotl-tab:hover { color: var(--axolotl-ink); }
+.axolotl-tab.is-active { color: var(--axolotl-accent); border-bottom-color: var(--axolotl-accent); }
+
+/* Dashicons sauber ausrichten */
+.axolotl-wrap .dashicons {
+	font-size: 17px; width: 17px; height: 17px;
+	line-height: 1; vertical-align: -3px; display: inline-block;
+}
+.axolotl-tab .dashicons { margin-right: 2px; }
+.axolotl-card-title .dashicons { color: var(--axolotl-accent); }
+
+/* Karten */
+.axolotl-card {
+	position: relative; margin: 0 0 18px; padding: 20px 22px;
+	background: var(--axolotl-card); border: 1px solid var(--axolotl-border);
+	border-radius: 12px; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+.axolotl-card--muted { background: #fbfbfd; }
+.axolotl-card-title { margin: 0 0 14px; font-size: 15px; font-weight: 600; color: var(--axolotl-ink); display: flex; align-items: center; gap: 8px; }
+.axolotl-lead { font-size: 14px; line-height: 1.6; color: var(--axolotl-ink); margin: 0 0 14px; }
+.axolotl-hint { margin: 12px 0 0; color: var(--axolotl-muted); font-size: 12.5px; line-height: 1.5; }
+.axolotl-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 782px) { .axolotl-grid-2 { grid-template-columns: 1fr; } }
+
+/* Callouts / Hinweise */
+.axolotl-callout {
+	margin: 0 0 16px; padding: 12px 16px; border-radius: 8px;
+	font-size: 13px; line-height: 1.55; border-left: 4px solid var(--axolotl-accent);
+	background: var(--axolotl-tint); color: #24324d;
+}
+.axolotl-callout--warn { border-left-color: #d97706; background: #fffbeb; color: #7c2d12; }
+.axolotl-callout--danger { border-left-color: #dc2626; background: #fef2f2; color: #7f1d1d; }
+
+/* Formularfelder */
+.axolotl-field { margin: 0 0 16px; }
+.axolotl-field > label { display: block; font-weight: 600; font-size: 13px; margin: 0 0 6px; color: var(--axolotl-ink); }
+.axolotl-field input[type="text"],
+.axolotl-field input[type="email"],
+.axolotl-field input[type="number"],
+.axolotl-field input[type="time"],
+.axolotl-field select {
+	max-width: 520px;
+	border-radius: 8px;
+}
+.axolotl-field select { min-width: 420px; max-width: 100%; }
+.axolotl-field-desc { margin: 6px 0 0; font-size: 12px; color: var(--axolotl-muted); line-height: 1.5; max-width: 640px; }
+.axolotl-inline { display: inline-flex; align-items: center; gap: 8px; }
+.axolotl-check { display: flex; align-items: flex-start; gap: 9px; font-size: 13.5px; line-height: 1.5; cursor: pointer; max-width: 720px; }
+.axolotl-check input { margin-top: 2px; }
+.axolotl-actions { margin: 18px 0 0; }
+
+/* Optischer Schalter (höhere Spezifität, damit .axolotl-field>label kein block erzwingt) */
+.axolotl-wrap .axolotl-switch-wrap { display: inline-flex !important; align-items: center; gap: 10px; cursor: pointer; font-weight: 600; font-size: 13px; }
+.axolotl-switch {
+	position: relative; width: 38px; height: 20px; border-radius: 999px;
+	background: #d1d5db; flex: 0 0 auto; transition: background .15s;
+}
+.axolotl-switch.is-on { background: var(--axolotl-accent); }
+.axolotl-switch-knob {
+	position: absolute; top: 2px; left: 2px; width: 16px; height: 16px;
+	border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .25); transition: left .15s;
+}
+.axolotl-switch.is-on .axolotl-switch-knob { left: 20px; }
+
+/* Icon-Buttons */
+.axolotl-wrap .button.axolotl-btn-icon { display: inline-flex !important; align-items: center; justify-content: center; gap: 6px; }
+.axolotl-wrap .button.axolotl-btn-icon .dashicons { font-size: 18px; width: 18px; height: 18px; line-height: 1; margin: 0; }
+
+/* Meta-Zeile (Protokoll-Kopf) */
+.axolotl-meta { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 0 0 14px; }
+.axolotl-meta-item { display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
+.axolotl-meta-key { color: var(--axolotl-muted); font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .3px; }
+.axolotl-badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+.axolotl-badge--auto { background: var(--axolotl-tint-2); color: #1d4ed8; }
+
+/* Detail-Grid (Status) */
+.axolotl-detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; margin-top: 2px; }
+@media (max-width: 782px) { .axolotl-detail-grid { grid-template-columns: 1fr; } }
+.axolotl-detail-item { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--axolotl-border); font-size: 13.5px; }
+.axolotl-detail-item > span { color: var(--axolotl-muted); }
+.axolotl-detail-item strong { text-align: right; }
+
+/* Protokoll-Tabelle */
+.axolotl-tablewrap { overflow-x: auto; }
+.axolotl-status-table { width: 100%; border-collapse: collapse; }
+.axolotl-status-table th, .axolotl-status-table td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--axolotl-border); font-size: 13px; vertical-align: top; }
+.axolotl-status-table th { color: var(--axolotl-muted); font-weight: 600; white-space: nowrap; }
+.axolotl-status-table tbody tr:hover { background: #fafbfe; }
+.axolotl-code { font-size: 12px; background: #f3f4f6; padding: 1px 6px; border-radius: 5px; color: #374151; }
+
+/* Status-Badges */
+.axolotl-status { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+.axolotl-status--ok { background: #dcfce7; color: #15803d; }
+.axolotl-status--skipped { background: #eef2f7; color: #475569; }
+.axolotl-status--error { background: #fee2e2; color: #b91c1c; }
+.axolotl-status--preview { background: var(--axolotl-tint-2); color: #1d4ed8; }
+
+/* Axolotl mascot in the header (may overlap the edge slightly) */
+.axolotl-logo-img {
+	height: 92px;
+	width: auto;
+	display: block;
+	margin: -20px 8px -20px -4px;
+	filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
+}
+
+.axsdlc-rows {
+	white-space: nowrap;
+}
+
+/* The switch replaces the native checkbox; keep the input hidden even where core form styles set display on checkboxes (WP 7.1+). */
+.axolotl-wrap .axolotl-switch-wrap input[type="checkbox"][hidden] { display: none !important; }
